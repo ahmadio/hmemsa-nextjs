@@ -1,8 +1,10 @@
 import { loadStripe, Stripe } from "@stripe/stripe-js";
 
-if (!process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY) {
-  throw new Error("NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY is not set");
-}
+// NOTE: do not throw at module level when the publishable key is missing.
+// This module is imported by server route code (for DONATION_TYPE), and
+// `next build` imports route modules while collecting page data — a
+// module-level throw would fail the build. The key is only needed when
+// getStripe() runs in the browser.
 
 // Define donation types
 export const DONATION_TYPE = {
@@ -24,6 +26,9 @@ export interface DonationData {
 let stripePromise: Promise<Stripe | null>;
 export const getStripe = () => {
   if (!stripePromise) {
+    if (!process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY) {
+      throw new Error("NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY is not set");
+    }
     stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY);
   }
   return stripePromise;

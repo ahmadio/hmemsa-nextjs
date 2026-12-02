@@ -1,9 +1,10 @@
-import { stripe, formatAmountForStripe } from "@/lib/utils/stripe-server";
+import { getStripe, formatAmountForStripe } from "@/lib/utils/stripe-server";
 import { DONATION_TYPE } from "@/lib/utils/stripe-client";
 import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
   try {
+    const stripe = getStripe();
     const {
       amount,
       currency = "USD",

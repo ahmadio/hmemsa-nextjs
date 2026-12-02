@@ -1,0 +1,7 @@
+packages:
+  - '.'
+# pnpm 10+ only runs dependency build scripts for packages listed here.
+# esbuild and sharp ship platform binaries via install scripts.
+onlyBuiltDependencies:
+  - esbuild
+  - sharp

@@ -1,12 +1,22 @@
 import Stripe from "stripe";
 
-if (!process.env.STRIPE_SECRET_KEY) {
-  throw new Error("STRIPE_SECRET_KEY is not set");
-}
+// Lazily create the Stripe client so importing this module never throws.
+// `next build` imports route modules while collecting page data, so a
+// module-level throw on a missing STRIPE_SECRET_KEY fails the whole build
+// even though the key is only needed when a checkout request arrives.
+let stripeClient: Stripe | undefined;
 
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-  typescript: true,
-});
+export const getStripe = (): Stripe => {
+  if (!stripeClient) {
+    if (!process.env.STRIPE_SECRET_KEY) {
+      throw new Error("STRIPE_SECRET_KEY is not set");
+    }
+    stripeClient = new Stripe(process.env.STRIPE_SECRET_KEY, {
+      typescript: true,
+    });
+  }
+  return stripeClient;
+};
 
 // Helper function to format amount for Stripe (converts dollars to cents)
 export const formatAmountForStripe = (
