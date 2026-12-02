@@ -3,7 +3,7 @@
 import { Button, ButtonProps } from "@/components/ui/button";
 import { useDonationModal } from "@/hooks/use-donation-modal";
 
-interface DonateButtonProps extends Omit<ButtonProps, "onClick"> {}
+type DonateButtonProps = Omit<ButtonProps, "onClick">;
 
 export function DonateButton({
   children = "Donate Now",

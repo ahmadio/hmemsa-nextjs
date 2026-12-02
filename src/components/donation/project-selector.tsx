@@ -13,7 +13,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Control } from "react-hook-form";
 
 const projects = [
   {
@@ -42,11 +41,9 @@ const projects = [
   },
 ];
 
-interface ProjectSelectorProps {
-  control: Control<any>;
-}
+type ProjectSelectorProps = Record<string, never>;
 
-export function ProjectSelector({ control }: ProjectSelectorProps) {
+export function ProjectSelector({}: ProjectSelectorProps) {
   return (
     <FormItem>
       <FormLabel>Select Project</FormLabel>

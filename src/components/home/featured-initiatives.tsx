@@ -40,7 +40,7 @@ export function FeaturedInitiatives() {
             Our Key Initiatives
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Discover how we're making a difference in the lives of Moroccan
+            Discover how we&apos;re making a difference in the lives of Moroccan
             children through our comprehensive programs.
           </p>
         </div>

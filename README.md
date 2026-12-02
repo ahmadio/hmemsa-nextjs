@@ -34,3 +34,32 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Pre-push gate (read before pushing to main)
+
+Vercel deploys `main` automatically, so a broken build on `main` means a
+failed production deployment. Before pushing, run the same checks CI runs:
+
+```bash
+pnpm install --frozen-lockfile
+pnpm lint
+pnpm exec tsc --noEmit --incremental false
+pnpm build
+```
+
+Notes:
+
+- Node and pnpm versions are pinned (`.nvmrc` / `engines` in
+  `package.json`, and `packageManager`). Use them locally so your build
+  matches Vercel's.
+- The build must also pass with **no env vars set**. In Dec 2026 a
+  production deploy failed because module-level code threw when hosting
+  env vars were absent during `next build` page-data collection. Stripe
+  and Sanity clients are therefore initialized lazily / with public
+  defaults — keep it that way: never throw at module scope on a missing
+  env var.
+- GitHub Actions (`.github/workflows/ci.yml`) runs lint, typecheck, and
+  both builds on every push to `main` and on pull requests. If a deploy
+  fails, read the CI logs first (`gh run view --log-failed`), then check
+  the Vercel commit status:
+  `gh api repos/ahmadio/hmemsa-nextjs/commits/<sha>/status`.

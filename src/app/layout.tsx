@@ -2,15 +2,12 @@ import "./globals.css";
 import { Inter } from "next/font/google";
 import { defineQuery } from "next-sanity";
 import { client } from "@/sanity/client";
-import type { SITE_SETTINGS_QUERYResult } from "@/sanity/types";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { DonationProvider } from "@/components/donation/donation-provider";
 import { urlForImage } from "@/sanity/helpers";
 
 const inter = Inter({ subsets: ["latin"] });
-
-const options = { next: { revalidate: 60 } };
 
 const SITE_SETTINGS_QUERY = defineQuery(
   `

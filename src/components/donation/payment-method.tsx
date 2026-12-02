@@ -3,7 +3,6 @@
 import { Control, UseFormSetValue } from "react-hook-form";
 import {
   FormControl,
-  FormField,
   FormItem,
   FormLabel,
   FormMessage,
@@ -28,7 +27,6 @@ interface PaymentMethodProps {
 }
 
 export function PaymentMethod({
-  control,
   value,
   setValue,
 }: PaymentMethodProps) {

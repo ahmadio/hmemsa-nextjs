@@ -67,7 +67,7 @@ export function PartnerForm() {
         "Thank you for your partnership inquiry! We'll be in touch soon."
       );
       form.reset();
-    } catch (error) {
+    } catch {
       toast.error("Something went wrong. Please try again later.");
     } finally {
       setIsSubmitting(false);

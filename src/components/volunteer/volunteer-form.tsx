@@ -67,7 +67,7 @@ export function VolunteerForm() {
         "Thank you for your interest in volunteering! We'll be in touch soon."
       );
       form.reset();
-    } catch (error) {
+    } catch {
       toast.error("Something went wrong. Please try again later.");
     } finally {
       setIsSubmitting(false);
@@ -233,7 +233,7 @@ export function VolunteerForm() {
                   />
                 </FormControl>
                 <FormDescription>
-                  Tell us why you're interested in volunteering with Hmemsa
+                  Tell us why you&apos;re interested in volunteering with Hmemsa
                 </FormDescription>
                 <FormMessage />
               </FormItem>

@@ -6,7 +6,7 @@ interface FooterProps {
   settings: SITE_SETTINGS_QUERYResult;
 }
 
-export function Footer({ settings }: FooterProps) {
+export function Footer({ settings: _settings }: FooterProps) {
   return (
     <footer className="bg-background border-t mt-16">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-16">

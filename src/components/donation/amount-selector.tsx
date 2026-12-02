@@ -8,18 +8,15 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Control } from "react-hook-form";
 
 const presetAmounts = ["10", "25", "50", "100"];
 
 interface AmountSelectorProps {
-  control: Control<any>;
   setValue: (name: string, value: string) => void;
   value: string;
 }
 
 export function AmountSelector({
-  control,
   setValue,
   value,
 }: AmountSelectorProps) {

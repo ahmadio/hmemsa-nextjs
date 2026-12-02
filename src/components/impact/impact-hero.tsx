@@ -24,8 +24,8 @@ export function ImpactHero() {
             Making a Lasting Impact
           </h1>
           <p className="text-lg md:text-xl text-white/90 mb-8">
-            Through education and healthcare initiatives, we're transforming lives
-            and building a brighter future for Morocco's children.
+            Through education and healthcare initiatives, we&apos;re transforming lives
+            and building a brighter future for Morocco&apos;s children.
           </p>
         </motion.div>
       </div>
