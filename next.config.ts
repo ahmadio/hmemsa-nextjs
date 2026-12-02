@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   output: "standalone",
+  // The home page prerenders at build time and fetches Sanity content.
+  // The default 60s per-page static generation timeout is tight if the
+  // CMS is slow from the build region; 180s keeps builds resilient.
+  staticPageGenerationTimeout: 180,
   eslint: {
     ignoreDuringBuilds: true,
   },
