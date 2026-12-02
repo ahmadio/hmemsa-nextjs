@@ -10,6 +10,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { MapPin, Users, Calendar } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function ProgramsPage() {
   return (
@@ -58,7 +59,13 @@ export default function ProgramsPage() {
                   {program.duration}
                 </div>
               </div>
-              <Button className="w-full mt-6">Learn More</Button>
+              {"href" in program && program.href ? (
+                <Button asChild className="w-full mt-6">
+                  <Link href={program.href}>Learn More</Link>
+                </Button>
+              ) : (
+                <Button className="w-full mt-6">Learn More</Button>
+              )}
             </CardContent>
           </Card>
         ))}
@@ -100,5 +107,15 @@ const programs = [
     location: "Rabat-Salé-Kénitra",
     participants: "2,000",
     duration: "Continuous",
+  },
+  {
+    id: 4,
+    title: "Meknes Neonatal Training Mission",
+    description:
+      "Training NICU nurses and midwives in Meknes in newborn resuscitation, low blood sugar, sepsis, and safe NICU admission — building on the June 2025 workshops that trained 20+ nurses, midwives and physicians.",
+    image: "/missions/meknes/training-hands-on.jpg",
+    participants: "20+",
+    duration: "December 2026",
+    href: "/programs/meknes-neonatal-training-mission",
   },
 ];
