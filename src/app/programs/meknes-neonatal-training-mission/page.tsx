@@ -13,6 +13,14 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
+  PresentationSlideshow,
+  type PresentationSlide,
+} from "@/components/programs/presentation-slideshow";
+import {
+  MissionSectionNav,
+  type SectionNavItem,
+} from "@/components/programs/mission-section-nav";
+import {
   MapPin,
   Users,
   Calendar,
@@ -40,6 +48,16 @@ const LAUNCHGOOD_URL =
 const PAGE_URL =
   "https://hmemsa.org/programs/meknes-neonatal-training-mission";
 
+const pageSections: SectionNavItem[] = [
+  { id: "overview", label: "Overview" },
+  { id: "what-the-team-will-teach", label: "What the Team Will Teach" },
+  { id: "meet-the-team", label: "Meet the Team" },
+  { id: "our-story-so-far", label: "Our Story So Far" },
+  { id: "presentation-video", label: "Presentation & Video" },
+  { id: "details-coming-soon", label: "Details Coming Soon" },
+  { id: "donate-and-share", label: "Donate & Share" },
+];
+
 const trainingTopics = [
   {
     icon: Baby,
@@ -64,6 +82,45 @@ const trainingTopics = [
     title: "NICU admission",
     description:
       "Safe assessment and admission of sick and premature newborns to the neonatal intensive care unit.",
+  },
+];
+
+const presentationSlides: PresentationSlide[] = [
+  {
+    src: "/missions/meknes/slides/slide-1.jpg",
+    alt: "Slide 1: HMEMSA Neonatal Health Education Program — our mission to reduce infant mortality rates in Morocco",
+  },
+  {
+    src: "/missions/meknes/slides/slide-2.jpg",
+    alt: "Slide 2: What We Do — addressing infant mortality in Morocco and supporting NICU and Labor & Delivery units",
+  },
+  {
+    src: "/missions/meknes/slides/slide-3.jpg",
+    alt: "Slide 3: December 2023, Laying the Groundwork — needs assessment at Pagnon Hospital and a quality improvement project in Rabat",
+  },
+  {
+    src: "/missions/meknes/slides/slide-4.jpg",
+    alt: "Slide 4: June 2025 Training Week in Meknes — more than 20 nurses, midwives, and physicians trained, and the first baby on bubble CPAP",
+  },
+  {
+    src: "/missions/meknes/slides/slide-5.jpg",
+    alt: "Slide 5: December 2025, Skills That Stay — 18 nurses trained and the NICU transformed with CPAP machines and resuscitation supplies",
+  },
+  {
+    src: "/missions/meknes/slides/slide-6.jpg",
+    alt: "Slide 6: Our Goals — reduce infant mortality, equip for the golden first hour, and build sustainable skills",
+  },
+  {
+    src: "/missions/meknes/slides/slide-7.jpg",
+    alt: "Slide 7: Key Activities Done — hands-on simulations, basic neonatal care training, and a handwashing station",
+  },
+  {
+    src: "/missions/meknes/slides/slide-8.jpg",
+    alt: "Slide 8: What's Next — expert exchange programs, continued education, and resource provision",
+  },
+  {
+    src: "/missions/meknes/slides/slide-9.jpg",
+    alt: "Slide 9: Closing quote — every mother saved is a child who will never be an orphan; every baby saved is a family kept whole",
   },
 ];
 
@@ -129,7 +186,11 @@ const story = [
 export default function MeknesMissionPage() {
   return (
     <div className="container py-10 sm:py-16">
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10">
+        <aside className="hidden lg:block">
+          <MissionSectionNav variant="sidebar" sections={pageSections} />
+        </aside>
+        <div className="mx-auto w-full max-w-4xl lg:mx-0">
         <Button asChild variant="ghost" className="mb-6 -ml-4">
           <Link href="/programs">
             <ArrowLeft className="mr-2 h-4 w-4" aria-hidden="true" />
@@ -139,8 +200,9 @@ export default function MeknesMissionPage() {
 
         {/* Hero */}
         <section
+          id="overview"
           aria-labelledby="mission-title"
-          className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-secondary via-secondary to-primary text-white shadow-lg"
+          className="relative scroll-mt-24 overflow-hidden rounded-3xl bg-gradient-to-br from-secondary via-secondary to-primary text-white shadow-lg"
         >
           <div className="grid gap-8 p-8 sm:p-10 lg:grid-cols-2 lg:items-center">
             <div>
@@ -212,6 +274,11 @@ export default function MeknesMissionPage() {
           </div>
         </section>
 
+        {/* Mobile section menu */}
+        <div className="mt-6">
+          <MissionSectionNav variant="chips" sections={pageSections} />
+        </div>
+
         {/* Quick facts + stats */}
         <section aria-label="Mission facts" className="mt-8">
           <div className="grid gap-4 sm:grid-cols-3">
@@ -275,7 +342,11 @@ export default function MeknesMissionPage() {
         </section>
 
         {/* What the team will teach */}
-        <section aria-labelledby="teach-heading" className="mt-14">
+        <section
+          id="what-the-team-will-teach"
+          aria-labelledby="teach-heading"
+          className="mt-14 scroll-mt-24"
+        >
           <h2
             id="teach-heading"
             className="text-2xl font-bold tracking-tight sm:text-3xl"
@@ -307,7 +378,11 @@ export default function MeknesMissionPage() {
         </section>
 
         {/* Meet the team */}
-        <section aria-labelledby="team-heading" className="mt-14">
+        <section
+          id="meet-the-team"
+          aria-labelledby="team-heading"
+          className="mt-14 scroll-mt-24"
+        >
           <h2
             id="team-heading"
             className="text-2xl font-bold tracking-tight sm:text-3xl"
@@ -341,7 +416,11 @@ export default function MeknesMissionPage() {
         </section>
 
         {/* Our story so far */}
-        <section aria-labelledby="story-heading" className="mt-14">
+        <section
+          id="our-story-so-far"
+          aria-labelledby="story-heading"
+          className="mt-14 scroll-mt-24"
+        >
           <h2
             id="story-heading"
             className="text-2xl font-bold tracking-tight sm:text-3xl"
@@ -402,10 +481,21 @@ export default function MeknesMissionPage() {
             Presentation &amp; video
           </h2>
           <p className="mt-2 text-muted-foreground">
-            See the program in action — watch the presentation video, or
-            download the slides to share with your community.
+            See the program in action — flip through the presentation slides
+            right here, watch the video, or download the slides to share with
+            your community.
           </p>
           <Card className="mt-6 overflow-hidden">
+            <CardContent className="pt-6">
+              <PresentationSlideshow
+                slides={presentationSlides}
+                label="HMEMSA Neonatal Health Education Program presentation slides"
+              />
+              <p className="mt-3 text-sm text-muted-foreground">
+                Browse all 9 slides without downloading anything — use the
+                arrows, the dots, or your keyboard&apos;s arrow keys.
+              </p>
+            </CardContent>
             <div className="bg-black">
               <video
                 controls
@@ -448,15 +538,20 @@ export default function MeknesMissionPage() {
                 </Button>
               </div>
               <p className="mt-3 text-sm text-muted-foreground">
-                9-slide presentation on the HMEMSA Neonatal Health Education
-                Program and the Meknes missions.
+                Prefer a file? Download the 9-slide presentation on the
+                HMEMSA Neonatal Health Education Program and the Meknes
+                missions.
               </p>
             </CardContent>
           </Card>
         </section>
 
         {/* Details coming soon */}
-        <section aria-labelledby="details-heading" className="mt-14">
+        <section
+          id="details-coming-soon"
+          aria-labelledby="details-heading"
+          className="mt-14 scroll-mt-24"
+        >
           <Card className="border-dashed">
             <CardHeader>
               <CardTitle
@@ -480,8 +575,9 @@ export default function MeknesMissionPage() {
 
         {/* Closing CTA */}
         <section
+          id="donate-and-share"
           aria-labelledby="support-heading"
-          className="mt-14 rounded-3xl bg-gradient-to-br from-primary to-secondary p-8 text-center text-white shadow-lg sm:p-10"
+          className="mt-14 scroll-mt-24 rounded-3xl bg-gradient-to-br from-primary to-secondary p-8 text-center text-white shadow-lg sm:p-10"
         >
           <h2
             id="support-heading"
@@ -546,6 +642,7 @@ export default function MeknesMissionPage() {
             </Button>
           </div>
         </section>
+        </div>
       </div>
     </div>
   );
